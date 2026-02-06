@@ -1,0 +1,95 @@
+replicaCount: 1
+
+image:
+  repository: ai-tasker-ui
+  pullPolicy: IfNotPresent
+  tag: "0.1.0"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext: {}
+
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: oauth-proxy
+
+oauth:
+  enabled: true
+  image:
+    repository: quay.io/oauth2-proxy/oauth2-proxy
+    tag: v7.6.0
+    pullPolicy: IfNotPresent
+  port: 4180
+  upstreamUrl: "http://localhost:4000"
+  cookie:
+    name: "_oauth2_proxy"
+    secret: ""
+    expire: "168h"
+    refresh: "1h"
+    sameSite: "lax"
+  keycloak:
+    url: ""
+    realm: ""
+    clientId: ""
+  session:
+    storeType: "cookie"
+  provider: "keycloak"
+  scope: "openid profile email"
+  emailDomains: ["*"]
+  passAuthorizationHeader: true
+  passAccessToken: true
+  passUserHeaders: true
+  setAuthorizationHeader: true
+  setXAuthRequest: true
+  resources: {}
+
+ingress:
+  enabled: false
+  className: "nginx"
+  annotations: {}
+  hosts:
+    - host: ai-tasker.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources: {}
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+env:
+  - name: PROJECTS_ROOT
+    value: "/data/projects"
+
+secrets:
+  enabled: false
+  data: []
+
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: ""
+  accessMode: ReadWriteOnce

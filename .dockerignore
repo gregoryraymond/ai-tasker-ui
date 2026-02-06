@@ -1,0 +1,12 @@
+target/
+**/*.rs.bk
+Cargo.lock
+.git/
+.gitignore
+.trae/
+node_modules/
+package-lock.json
+*.md
+!README.md
+.DS_Store
+helm/

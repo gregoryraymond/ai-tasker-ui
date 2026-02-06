@@ -1,0 +1,22 @@
+oauth:
+  enabled: true
+  keycloak:
+    url: "https://keycloak.example.com"
+    realm: "ai-tasker"
+    clientId: "ai-tasker-ui"
+    clientSecret: "your-keycloak-client-secret-here"
+  cookie:
+    secret: "your-generated-cookie-secret-here-must-be-32-bytes"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  hosts:
+    - host: ai-tasker.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ai-tasker-tls
+      hosts:
+        - ai-tasker.example.com

@@ -1,0 +1,10 @@
+/target
+/dist
+.DS_Store
+*.log
+node_modules
+
+# Playwright
+/test-results
+/playwright-report
+/playwright/.cache

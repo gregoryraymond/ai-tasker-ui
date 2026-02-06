@@ -1,0 +1,36 @@
+[package]
+name = "ai-tasker-ui"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+members = ["server", "shared"]
+
+[lib]
+name = "ai_tasker_ui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ai-tasker-ui"
+path = "src/main.rs"
+
+[dependencies]
+dioxus = "0.7.3"
+dioxus-web = "0.7.3"
+
+shared = { path = "shared" }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.143"
+uuid = { version = "1.16.0", features = ["serde", "v4", "js"] }
+gloo-net = { version = "0.6.0", features = ["http", "json"] }
+dioxus-router = "0.7.3"
+urlencoding = "2.1.3"
+chrono = "0.4"
+web-sys = { version = "0.3", features = ["HtmlAnchorElement", "Url", "Window", "Document", "Blob"] }
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+
+[dev-dependencies]
+mockall = "0.13"
+tokio = { version = "1.0", features = ["full"] }
+serde_test = "1.0"
